@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Wolny Liw — Czat</title>
+    <link rel="stylesheet" href="/style.css?v=190">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js?v=190" defer></script>
+</head>
+<body class="strona-czatu">
+    <div class="numer-wersji">Wersja 1.9</div>
+
+    <main class="komunikator">
+        <header class="naglowek-czatu">
+            <div class="srodek-naglowka">
+                <img src="/logo.png?v=190" alt="Logo Radia Wolny Liw" class="logo-czat">
+                <h1>Radio Wolny Liw</h1>
+                <p>Zalogowany jako: <strong id="nazwaUzytkownika"></strong></p>
+            </div>
+            <button id="przyciskWylogowania" type="button">Wyloguj</button>
+        </header>
+
+        <div class="obszar-czatu">
+            <section id="wiadomosci" class="wiadomosci" aria-live="polite"></section>
+
+            <aside class="panel-aktywnosci" aria-label="Aktywni użytkownicy">
+                <div class="naglowek-aktywnosci">
+                    <span>AKTYWNI</span>
+                    <span id="licznikAktywnych" class="licznik-aktywnych">0</span>
+                </div>
+                <ul id="listaAktywnych" class="lista-aktywnych">
+                    <li class="brak-aktywnych">Ładowanie listy...</li>
+                </ul>
+            </aside>
+        </div>
+
+        <form id="formularzWiadomosci" class="wysylanie" autocomplete="off">
+            <label for="poleWiadomosci" class="ukryta-etykieta">Treść wiadomości</label>
+            <input
+                id="poleWiadomosci"
+                type="text"
+                maxlength="500"
+                placeholder="Napisz wiadomość..."
+                autocomplete="off"
+                required
+            >
+            <div class="kontener-emoji">
+                <button
+                    id="przyciskEmoji"
+                    class="przycisk-emoji"
+                    type="button"
+                    aria-label="Otwórz wybór emoji"
+                    aria-expanded="false"
+                    aria-controls="panelEmoji"
+                >☻</button>
+
+                <div id="panelEmoji" class="panel-emoji" hidden>
+                    <button type="button" class="opcja-emoji" data-emoji="😀">😀</button>
+                    <button type="button" class="opcja-emoji" data-emoji="😂">😂</button>
+                    <button type="button" class="opcja-emoji" data-emoji="😎">😎</button>
+                    <button type="button" class="opcja-emoji" data-emoji="🤘">🤘</button>
+                    <button type="button" class="opcja-emoji" data-emoji="🔥">🔥</button>
+                    <button type="button" class="opcja-emoji" data-emoji="❤️">❤️</button>
+                    <button type="button" class="opcja-emoji" data-emoji="👍">👍</button>
+                    <button type="button" class="opcja-emoji" data-emoji="👎">👎</button>
+                    <button type="button" class="opcja-emoji" data-emoji="😈">😈</button>
+                    <button type="button" class="opcja-emoji" data-emoji="💀">💀</button>
+                    <button type="button" class="opcja-emoji" data-emoji="☠️">☠️</button>
+                    <button type="button" class="opcja-emoji" data-emoji="👀">👀</button>
+                    <button type="button" class="opcja-emoji" data-emoji="💯">💯</button>
+                    <button type="button" class="opcja-emoji" data-emoji="💥">💥</button>
+                    <button type="button" class="opcja-emoji" data-emoji="🎸">🎸</button>
+                    <button type="button" class="opcja-emoji" data-emoji="📻">📻</button>
+                    <button type="button" class="opcja-emoji" data-emoji="⚡">⚡</button>
+                    <button type="button" class="opcja-emoji" data-emoji="🖤">🖤</button>
+                    <button type="button" class="opcja-emoji opcja-pentagram" data-emoji="⛧" title="Pentagram">⛧</button>
+                </div>
+            </div>
+
+            <button id="przyciskWyslij" type="submit">Wyślij</button>
+        </form>
+    </main>
+</body>
+</html>

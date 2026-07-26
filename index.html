@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Wolny Liw — Logowanie</title>
+    <link rel="stylesheet" href="/style.css?v=190">
+</head>
+<body class="strona-logowania strona-glowna-logowania">
+    <div class="numer-wersji">Wersja 1.9</div>
+
+    <main class="panel-logowania">
+        <img src="/logo.png?v=190" alt="Logo Radia Wolny Liw" class="logo-logowanie">
+        <h1>Radio Wolny Liw</h1>
+        <p class="opis-logowania">Wpisz swój nick, aby wejść na czat.</p>
+
+        <form id="formularzLogowania" action="/chat.html" method="get" autocomplete="off">
+            <label for="login" class="ukryta-etykieta">Nick użytkownika</label>
+            <input
+                id="login"
+                name="login"
+                type="text"
+                placeholder="Twój nick"
+                minlength="2"
+                maxlength="30"
+                autocomplete="off"
+                required
+            >
+            <button id="przyciskLogowania" type="submit">Zaloguj</button>
+        </form>
+
+        <div class="przyciski-dodatkowe">
+            <a class="przycisk-info" href="/info.html">INFO</a>
+            <a class="przycisk-info" href="/updates.html">AKTUALIZACJE</a>
+        </div>
+    </main>
+</body>
+</html>

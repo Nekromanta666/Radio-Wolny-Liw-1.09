@@ -1,0 +1,954 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f1f1f1;
+    background:
+        radial-gradient(
+            circle at top,
+            #303030 0%,
+            #171717 45%,
+            #0d0d0d 100%
+        );
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.ukryta-etykieta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/*
+========================================
+NUMER WERSJI
+========================================
+*/
+
+.numer-wersji {
+    position: fixed;
+    top: 12px;
+    right: 14px;
+    z-index: 1000;
+
+    padding: 6px 10px;
+
+    color: #bcbcbc;
+    background: rgba(10, 10, 10, 0.88);
+
+    border: 1px solid #4c4c4c;
+    border-radius: 6px;
+
+    font-size: 12px;
+}
+
+/*
+========================================
+LOGOWANIE
+========================================
+*/
+
+.strona-logowania {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+}
+
+.panel-logowania {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 34px;
+
+    text-align: center;
+
+    background: rgba(28, 28, 28, 0.97);
+
+    border: 1px solid #4d4d4d;
+    border-radius: 14px;
+
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.logo-logowanie {
+    display: block;
+
+    width: 180px;
+    height: 180px;
+
+    margin: 0 auto 22px;
+
+    object-fit: contain;
+}
+
+.panel-logowania h1 {
+    margin: 0 0 10px;
+
+    font-size: 30px;
+}
+
+.opis-logowania {
+    margin: 0 0 24px;
+
+    color: #bdbdbd;
+
+    line-height: 1.5;
+}
+
+#formularzLogowania {
+    width: 100%;
+}
+
+#login {
+    width: 100%;
+
+    padding: 14px 15px;
+    margin-bottom: 12px;
+
+    color: #ffffff;
+    background: #101010;
+
+    border: 1px solid #575757;
+    border-radius: 8px;
+
+    outline: none;
+}
+
+#login:focus {
+    border-color: #ededed;
+
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+#przyciskLogowania {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    color: #111111;
+    background: #efefef;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: 700;
+}
+
+#przyciskLogowania:hover {
+    background: #d5d5d5;
+}
+
+#przyciskLogowania:active {
+    transform: translateY(1px);
+}
+
+.blad-logowania {
+    min-height: 22px;
+
+    margin: 12px 0 0;
+
+    color: #ff8d8d;
+
+    font-size: 14px;
+}
+
+
+.strona-glowna-logowania {
+    position: relative;
+    isolation: isolate;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)),
+        url("/tlo-logowania.png?v=190");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.strona-glowna-logowania::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.strona-glowna-logowania .panel-logowania {
+    background: rgba(18, 18, 18, 0.93);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
+}
+
+/*
+========================================
+CZAT
+========================================
+*/
+
+.strona-czatu {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 22px;
+}
+
+.komunikator {
+    width: 100%;
+    max-width: 950px;
+    height: calc(100vh - 44px);
+    max-height: 900px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #202020;
+
+    border: 1px solid #484848;
+    border-radius: 14px;
+
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.naglowek-czatu {
+    position: relative;
+
+    min-height: 174px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px 110px 18px 22px;
+
+    background: #151515;
+
+    border-bottom: 1px solid #454545;
+}
+
+.srodek-naglowka {
+    text-align: center;
+}
+
+.logo-czat {
+    display: block;
+
+    width: 82px;
+    height: 82px;
+
+    margin: 0 auto 8px;
+
+    object-fit: contain;
+}
+
+.naglowek-czatu h1 {
+    margin: 0 0 6px;
+
+    font-size: 24px;
+}
+
+.naglowek-czatu p {
+    margin: 0;
+
+    color: #bdbdbd;
+}
+
+.naglowek-czatu strong {
+    color: #ffffff;
+}
+
+#przyciskWylogowania {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+
+    padding: 10px 14px;
+
+    color: #ffffff;
+    background: transparent;
+
+    border: 1px solid #6b6b6b;
+    border-radius: 7px;
+}
+
+#przyciskWylogowania:hover {
+    background: #303030;
+}
+
+/*
+========================================
+WIADOMOŚCI
+========================================
+*/
+
+.wiadomosci {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 20px;
+
+    background: #202020;
+
+    scrollbar-color: #5f5f5f #202020;
+}
+
+.wiadomosc {
+    width: fit-content;
+    min-width: 160px;
+    max-width: 76%;
+
+    margin: 0 0 14px;
+    padding: 11px 14px;
+
+    background: #343434;
+
+    border: 1px solid #444444;
+    border-radius: 10px;
+}
+
+.moja-wiadomosc {
+    margin-left: auto;
+
+    background: #4a4a4a;
+
+    border-color: #5b5b5b;
+}
+
+.autor-wiadomosci {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+}
+
+.autor-wiadomosci strong {
+    color: #ffffff;
+}
+
+.autor-wiadomosci span {
+    color: #aaaaaa;
+
+    white-space: nowrap;
+}
+
+.wiadomosc p {
+    margin: 0;
+
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.komunikat-systemowy {
+    width: fit-content;
+    max-width: 90%;
+
+    margin: 12px auto;
+    padding: 9px 13px;
+
+    color: #d0d0d0;
+    background: #2a2a2a;
+
+    border: 1px solid #494949;
+    border-radius: 8px;
+
+    text-align: center;
+    font-size: 13px;
+}
+
+/*
+========================================
+WYSYŁANIE WIADOMOŚCI
+========================================
+*/
+
+.wysylanie {
+    display: flex;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    background: #151515;
+
+    border-top: 1px solid #454545;
+}
+
+#poleWiadomosci {
+    flex: 1;
+    min-width: 0;
+
+    padding: 13px 14px;
+
+    color: #ffffff;
+    background: #0e0e0e;
+
+    border: 1px solid #565656;
+    border-radius: 8px;
+
+    outline: none;
+}
+
+#poleWiadomosci:focus {
+    border-color: #ededed;
+
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+#przyciskWyslij {
+    padding: 13px 22px;
+
+    color: #111111;
+    background: #efefef;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: 700;
+}
+
+#przyciskWyslij:hover {
+    background: #d5d5d5;
+}
+
+#przyciskWyslij:active {
+    transform: translateY(1px);
+}
+
+/*
+========================================
+TELEFONY
+========================================
+*/
+
+@media (max-width: 650px) {
+    .numer-wersji {
+        top: 7px;
+        right: 7px;
+
+        padding: 5px 7px;
+
+        font-size: 10px;
+    }
+
+    .strona-logowania {
+        padding: 15px;
+    }
+
+    .panel-logowania {
+        padding: 28px 20px;
+    }
+
+    .logo-logowanie {
+        width: 150px;
+        height: 150px;
+    }
+
+    .panel-logowania h1 {
+        font-size: 25px;
+    }
+
+    .strona-czatu {
+        padding: 0;
+    }
+
+    .komunikator {
+        height: 100vh;
+        max-height: none;
+
+        border: none;
+        border-radius: 0;
+    }
+
+    .naglowek-czatu {
+        min-height: 160px;
+
+        padding:
+            14px
+            76px
+            14px
+            14px;
+    }
+
+    .logo-czat {
+        width: 72px;
+        height: 72px;
+    }
+
+    .naglowek-czatu h1 {
+        font-size: 19px;
+    }
+
+    .naglowek-czatu p {
+        font-size: 13px;
+    }
+
+    #przyciskWylogowania {
+        top: 12px;
+        right: 10px;
+
+        padding: 8px 9px;
+
+        font-size: 11px;
+    }
+
+    .wiadomosci {
+        padding: 13px;
+    }
+
+    .wiadomosc {
+        max-width: 90%;
+        min-width: 130px;
+    }
+
+    .autor-wiadomosci {
+        gap: 14px;
+    }
+
+    .wysylanie {
+        gap: 8px;
+
+        padding: 10px;
+    }
+
+    #poleWiadomosci {
+        padding: 12px;
+    }
+
+    #przyciskWyslij {
+        padding: 12px 13px;
+    }
+}
+
+/*
+========================================
+PRZYCISK INFO I STRONA INFO
+========================================
+*/
+
+.przycisk-info,
+.przycisk-powrot {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px 16px;
+    color: #ffffff;
+    background: transparent;
+    border: 1px solid #666666;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.przycisk-info:hover,
+.przycisk-powrot:hover {
+    background: #303030;
+}
+
+.panel-info {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.tekst-info {
+    margin: 24px 0;
+    padding: 18px;
+    color: #eeeeee;
+    background: #111111;
+    border-top: 1px dashed #777777;
+    border-bottom: 1px dashed #777777;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/*
+========================================
+WERSJA 1.07 — AKTYWNOŚĆ UŻYTKOWNIKÓW
+========================================
+*/
+
+.obszar-czatu {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.obszar-czatu .wiadomosci {
+    min-width: 0;
+}
+
+.panel-aktywnosci {
+    width: 230px;
+    flex: 0 0 230px;
+    overflow-y: auto;
+    color: #d7d7d7;
+    background: #151515;
+    border-left: 1px solid #454545;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.naglowek-aktywnosci {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    color: #f2f2f2;
+    background: #111111;
+    border-bottom: 1px dashed #606060;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.licznik-aktywnych {
+    min-width: 26px;
+    padding: 2px 7px;
+    text-align: center;
+    background: #282828;
+    border: 1px solid #555555;
+}
+
+.lista-aktywnych {
+    margin: 0;
+    padding: 10px;
+    list-style: none;
+}
+
+.aktywny-uzytkownik {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+    padding: 9px 8px;
+    overflow-wrap: anywhere;
+    background: #202020;
+    border: 1px solid #393939;
+    font-size: 13px;
+}
+
+.lampka-online {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    background: #8fd18f;
+    border: 1px solid #d8ffd8;
+    box-shadow: 0 0 6px rgba(143, 209, 143, 0.75);
+}
+
+.brak-aktywnych {
+    padding: 12px 6px;
+    color: #8f8f8f;
+    text-align: center;
+    font-size: 12px;
+}
+
+.komunikat-systemowy {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: 1px dashed #606060;
+    border-bottom: 1px dashed #606060;
+    background: #151515;
+    font-family: "Courier New", Courier, monospace;
+}
+
+@media (max-width: 650px) {
+    .obszar-czatu {
+        flex-direction: column-reverse;
+    }
+
+    .panel-aktywnosci {
+        width: 100%;
+        flex: 0 0 auto;
+        max-height: 126px;
+        border-left: none;
+        border-bottom: 1px solid #454545;
+    }
+
+    .naglowek-aktywnosci {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .lista-aktywnych {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding: 8px;
+    }
+
+    .aktywny-uzytkownik {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 7px 9px;
+        white-space: nowrap;
+    }
+
+    .brak-aktywnych {
+        width: 100%;
+    }
+}
+
+.przyciski-dodatkowe {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.przyciski-dodatkowe .przycisk-info {
+    margin-top: 0;
+}
+
+.panel-aktualizacji {
+    max-width: 650px;
+    margin: 42px 0;
+}
+
+.logo-aktualizacje {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 18px;
+    object-fit: contain;
+}
+
+.changelog {
+    max-height: 58vh;
+    margin: 24px 0;
+    overflow-y: auto;
+    padding: 4px 14px;
+    text-align: left;
+    background: #111111;
+    border: 1px solid #4b4b4b;
+    font-family: "Courier New", Courier, monospace;
+    scrollbar-color: #5f5f5f #111111;
+}
+
+.wpis-aktualizacji {
+    padding: 18px 4px;
+    border-bottom: 1px dashed #5a5a5a;
+}
+
+.wpis-aktualizacji:last-child {
+    border-bottom: none;
+}
+
+.wpis-aktualizacji h2 {
+    margin: 0 0 12px;
+    color: #f1f1f1;
+    font-size: 18px;
+    text-align: center;
+}
+
+.wpis-aktualizacji p {
+    margin: 7px 0;
+    color: #c7c7c7;
+    line-height: 1.45;
+}
+
+@media (max-width: 650px) {
+    .panel-aktualizacji {
+        margin: 24px 0;
+    }
+
+    .logo-aktualizacje {
+        width: 95px;
+        height: 95px;
+    }
+
+    .changelog {
+        max-height: 62vh;
+        padding: 2px 10px;
+    }
+
+    .wpis-aktualizacji h2 {
+        font-size: 16px;
+    }
+
+    .wpis-aktualizacji p {
+        font-size: 13px;
+    }
+}
+
+
+/*
+========================================
+WERSJA 1.9 — TŁO LOGOWANIA, INFO I WYBÓR EMOJI
+========================================
+*/
+
+.blok-info {
+    margin: 24px 0;
+    padding: 18px;
+    background: #111111;
+    border-top: 1px dashed #777777;
+    border-bottom: 1px dashed #777777;
+}
+
+.blok-info .tekst-info {
+    margin: 0 0 18px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.gorczi-cygan {
+    margin: 0 0 15px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.podpis-info {
+    margin: 0 0 16px;
+    color: #bdbdbd;
+    font-size: 14px;
+}
+
+.pentagramy-info {
+    margin: 0;
+    color: #eeeeee;
+    font-size: 24px;
+    letter-spacing: 5px;
+}
+
+.kontener-emoji {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.przycisk-emoji {
+    width: 48px;
+    height: 100%;
+    min-height: 47px;
+    padding: 0;
+    color: #f1f1f1;
+    background: #242424;
+    border: 1px solid #565656;
+    border-radius: 8px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.przycisk-emoji:hover,
+.przycisk-emoji[aria-expanded="true"] {
+    background: #383838;
+    border-color: #ededed;
+}
+
+.panel-emoji {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    z-index: 50;
+    width: 278px;
+    max-width: calc(100vw - 22px);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    padding: 10px;
+    background: #111111;
+    border: 1px solid #666666;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+
+.panel-emoji[hidden] {
+    display: none;
+}
+
+.opcja-emoji {
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 4px;
+    color: #ffffff;
+    background: #252525;
+    border: 1px solid #3f3f3f;
+    border-radius: 5px;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.opcja-emoji:hover,
+.opcja-emoji:focus-visible {
+    background: #454545;
+    border-color: #eeeeee;
+    outline: none;
+}
+
+.opcja-pentagram {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 28px;
+}
+
+@media (max-width: 650px) {
+    .gorczi-cygan {
+        font-size: 18px;
+    }
+
+    .pentagramy-info {
+        font-size: 21px;
+        letter-spacing: 3px;
+    }
+
+    .przycisk-emoji {
+        width: 44px;
+        min-height: 44px;
+    }
+
+    .panel-emoji {
+        right: -58px;
+        width: 260px;
+    }
+}
